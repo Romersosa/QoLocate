@@ -1,0 +1,56 @@
+# Metro Manila City-Level QoL Indicators
+# Sources: PSA 2020 CPH, PSA FIES 2021, PSA LFS 2023, PSA/DOH, PSA FLEMMS 2024, DepEd NCR, GeoJournal 2024, DENR-EMB 2023, Numbeo, MMDA
+#
+# These indicators are DESCRIPTIVE ONLY. They are shown to users and given to
+# the language model as context; they do NOT compute the QoL scores. Scores come
+# from scripts/seed_cities.py — see app/services/domain_metadata.py for each
+# domain's actual formula.
+#
+# [EST] = estimated/derived from an official aggregate; PSA/DOH/DepEd publish the
+# NCR-wide figure but no city-level breakdown. For every [EST] column the
+# per-city values are CALIBRATED so that the NCR aggregate they reconstruct
+# equals the published figure quoted beside the column, with the relative
+# ordering between cities preserved. Re-run scripts/calibrate_indicators.py
+# after editing any of them; it prints the reconstructed aggregate vs. target.
+#
+# CAVEAT for reviewers: calibration fixes the LEVEL of each column, not the
+# city-to-city ordering, which remains an estimate. Read a single city's [EST]
+# value as "roughly this, within the correct NCR total", not as a measurement.
+#
+# Columns:
+#   city_name                   - must match exactly with cities table
+#   homeownership_rate          - % households that own/amortize their home (PSA 2020 CPH; calibrated to NCR 67.4%) [EST per city]
+#   avg_rent_php                - average monthly rent in PHP (PSA 2020 CPH; NCR modal band ₱2,001–4,000) [EST per city]
+#   median_household_income_php - monthly household income in PHP (PSA FIES 2021; Makati=₱48,298 official; others scaled) [EST per city]
+#   employment_rate             - % of labor force employed (PSA LFS 2023; calibrated to NCR 94.1%) [EST per city]
+#   hospital_beds_per_10k       - hospital beds per 10,000 population (PSA/DOH Dec 2022; calibrated to NCR total 29,015 beds) [EST per city]
+#   health_facilities_per_10k   - health facilities per 10,000 population (DOH HFDB; 1 RHU/20k pop standard) [EST per city]
+#   literacy_rate               - % FUNCTIONAL literacy (PSA FLEMMS 2024; calibrated to NCR ~80%) [EST per city]
+#                                 NOTE: the 2024 FLEMMS round redefined functional literacy to require reading
+#                                 comprehension, cutting the national rate to 70.8% (the 2019 definition gave ~90%).
+#                                 These values are NOT comparable with pre-2024 literacy figures.
+#   schools_per_10k             - schools per 10,000 population, PUBLIC + PRIVATE, all levels
+#                                 (DepEd NCR: 972 public + 5,790 private = 6,762; calibrated to that total) [EST per city]
+#   green_space_sqm_per_capita  - green space in sq meters per person (GeoJournal 2024; QC=24.1, Muntinlupa=14.4 official)
+#   air_quality_index           - DERIVED 0-100 air quality score, higher=cleaner — not a measured concentration.
+#                                 (from DENR-EMB 2023 PM2.5; NCR avg 20µg/m³) [EST per city]
+#   cost_of_living_index        - cost of living index (100=Manila baseline; Numbeo + market data) [EST per city]
+#   road_density_km_per_sqkm    - road network density in km per sq km (MMDA; calibrated to Metro Manila total ~4,889 km) [EST per city]
+city_name,homeownership_rate,avg_rent_php,median_household_income_php,employment_rate,hospital_beds_per_10k,health_facilities_per_10k,literacy_rate,schools_per_10k,green_space_sqm_per_capita,air_quality_index,cost_of_living_index,road_density_km_per_sqkm
+Makati,63.2,6500,48298,94.9,39.2,3.2,73.6,3.6,4.2,62,130,11.4
+Quezon City,70.4,4200,36500,94.6,22.3,4.1,84.4,5.3,24.1,60,95,6.3
+Manila,54.2,3800,28000,92.9,32.0,5.8,81.3,6.0,1.8,52,100,14.2
+Taguig,73.2,5200,42000,95.3,17.8,2.8,71.1,3.3,6.5,63,118,5.8
+Pasig,68.5,4500,38000,94.8,20.0,3.5,77.3,4.4,3.2,58,108,7.1
+Pasay,56.2,4000,30000,93.5,28.2,4.9,92.1,4.8,2.5,55,105,11.7
+Mandaluyong,58.4,4500,31000,93.9,25.8,4.4,67.9,4.5,2.8,57,112,12.6
+Marikina,75.0,3200,33000,94.3,15.5,3.8,82.3,5.5,5.4,65,90,6.8
+Parañaque,72.4,4000,34000,95.0,16.5,3.2,80.8,4.0,5.8,66,96,6.0
+Las Piñas,76.2,3500,31500,94.7,13.6,3.4,73.1,4.7,6.2,67,88,5.5
+Muntinlupa,76.7,3800,35000,95.1,18.3,3.0,81.7,4.1,14.4,70,92,5.2
+Caloocan,66.4,3000,26000,93.2,17.1,4.6,80.2,5.7,3.5,53,82,8.1
+Valenzuela,75.2,2800,27500,94.1,12.5,3.8,83.3,4.9,4.8,68,80,6.5
+Malabon,68.4,2600,24000,92.7,14.6,5.2,80.2,6.3,2.4,55,78,9.3
+Navotas,64.7,2400,22000,92.5,11.8,5.8,65.2,6.7,1.9,54,76,11.4
+San Juan,60.3,4800,36000,94.4,32.2,4.5,88.6,4.6,2.2,61,115,13.2
+Pateros,77.6,2500,28000,93.2,7.3,4.0,75.2,5.5,3.8,64,75,7.4

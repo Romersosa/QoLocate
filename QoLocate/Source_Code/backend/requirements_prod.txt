@@ -1,0 +1,38 @@
+# FastAPI and Server
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1
+
+# Database
+pgvector==0.2.4
+
+# Supabase
+supabase==2.7.4
+
+# Data Processing
+pandas==2.1.4
+numpy==1.26.3
+scikit-learn==1.4.0
+
+# AI/ML
+# sentence-transformers and torch are NOT included in production
+# All city embeddings are pre-computed and stored in Supabase pgvector
+# The embedding model is only needed to regenerate embeddings (run locally)
+# LLM calls go through Hugging Face's OpenAI-compatible Inference Providers router
+openai==1.10.0
+
+# Explainability
+shap==0.44.1
+
+# Utilities
+pydantic==2.5.3
+pydantic-settings==2.1.0
+email-validator==2.1.0
+python-dotenv==1.0.0
+httpx==0.27.0
+requests==2.31.0
+tenacity==8.2.3
+pdfplumber==0.10.3

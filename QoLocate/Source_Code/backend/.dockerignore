@@ -1,0 +1,12 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+tests/
+workers/
+blgf_revenue.pdf
+*.pdf
+.git/
+README.md

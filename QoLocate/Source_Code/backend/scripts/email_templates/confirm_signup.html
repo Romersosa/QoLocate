@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="x-apple-disable-message-reformatting" />
+    <title>Verify your QoLocate email</title>
+  </head>
+  <!--
+    QoLocate — "Confirm signup" template.
+    Paste into Supabase Dashboard > Authentication > Emails > Confirm signup.
+
+    Uses {{ .Token }} because the app verifies a 6-digit code, not a link.
+    Table-based layout with inline styles throughout: Outlook renders neither
+    flexbox nor <style> blocks reliably, and no remote images are used so the
+    email looks the same whether or not the client blocks them.
+  -->
+  <body style="margin:0;padding:0;background-color:#FAFBFC;">
+    <!-- Preheader: the grey line shown next to the subject in most inboxes. -->
+    <div
+      style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">
+      Your QoLocate verification code is {{ .Token }}. It expires in 60 minutes.
+    </div>
+
+    <table
+      role="presentation"
+      cellpadding="0"
+      cellspacing="0"
+      border="0"
+      width="100%"
+      style="background-color:#FAFBFC;">
+      <tr>
+        <td align="center" style="padding:24px 12px;">
+          <table
+            role="presentation"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+            width="600"
+            style="width:100%;max-width:600px;background-color:#FFFFFF;border:1px solid #E8ECE9;border-radius:16px;">
+            <!-- Wordmark -->
+            <tr>
+              <td style="padding:36px 40px 0 40px;">
+                <div
+                  style="font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:22px;font-weight:700;color:#161925;letter-spacing:-0.3px;">
+                  QoLocate
+                </div>
+                <div
+                  style="width:44px;height:3px;background-color:#C5EFCB;border-radius:2px;margin-top:10px;font-size:0;line-height:0;">
+                  &nbsp;
+                </div>
+              </td>
+            </tr>
+
+            <!-- Heading and intro -->
+            <tr>
+              <td style="padding:28px 40px 0 40px;">
+                <h1
+                  style="margin:0 0 12px 0;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:24px;line-height:32px;font-weight:700;color:#161925;">
+                  Confirm your email address
+                </h1>
+                <p
+                  style="margin:0;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:24px;color:#5A6558;">
+                  Thanks for creating a QoLocate account. Enter the code below
+                  in the app to verify
+                  <strong style="color:#161925;">{{ .Email }}</strong> and
+                  finish setting up your account.
+                </p>
+              </td>
+            </tr>
+
+            <!-- The code -->
+            <tr>
+              <td style="padding:28px 40px 0 40px;">
+                <table
+                  role="presentation"
+                  cellpadding="0"
+                  cellspacing="0"
+                  border="0"
+                  width="100%"
+                  style="background-color:#E8F8EA;border-radius:12px;">
+                  <tr>
+                    <td align="center" style="padding:24px 16px;">
+                      <div
+                        style="font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#5A6558;">
+                        Verification code
+                      </div>
+                      <div
+                        style="margin-top:10px;font-family:'Courier New',Courier,monospace;font-size:36px;line-height:44px;font-weight:700;letter-spacing:8px;color:#161925;">
+                        {{ .Token }}
+                      </div>
+                      <div
+                        style="margin-top:8px;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:20px;color:#758173;">
+                        This code expires in 60 minutes.
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Security note -->
+            <tr>
+              <td style="padding:24px 40px 0 40px;">
+                <p
+                  style="margin:0;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:22px;color:#5A6558;">
+                  If you didn't try to create a QoLocate account, you can safely
+                  ignore this email — no account will be activated without this
+                  code. Please don't forward or share it: anyone with the code
+                  could complete the sign-up.
+                </p>
+              </td>
+            </tr>
+
+            <!-- Divider -->
+            <tr>
+              <td style="padding:28px 40px 0 40px;">
+                <div
+                  style="height:1px;background-color:#E8ECE9;font-size:0;line-height:0;">
+                  &nbsp;
+                </div>
+              </td>
+            </tr>
+
+            <!-- Footer -->
+            <tr>
+              <td style="padding:20px 40px 36px 40px;">
+                <p
+                  style="margin:0 0 8px 0;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:20px;color:#758173;">
+                  <strong style="color:#161925;">QoLocate</strong> — a Quality
+                  of Life prediction app for Metro Manila, built as an academic
+                  research project. It is not a commercial service.
+                </p>
+                <p
+                  style="margin:0 0 8px 0;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:20px;color:#758173;">
+                  Questions, or a request about your data? Email
+                  <a
+                    href="mailto:qolocate.app@gmail.com"
+                    style="color:#5A6558;text-decoration:underline;"
+                    >qolocate.app@gmail.com</a
+                  >.
+                </p>
+                <p
+                  style="margin:0;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;color:#A3B0A0;">
+                  This is an automated message sent to {{ .Email }}. Please
+                  don't reply to it.
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

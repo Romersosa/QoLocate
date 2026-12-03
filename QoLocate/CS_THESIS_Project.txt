@@ -1,0 +1,91 @@
+CS THESIS PROJECT
+=================
+
+Title:       QoLocate: A Cross-Platform Mobile Application for Quality of Life
+             Prediction using LLaMA 3.1 8B Instruct and all-MiniLM-L6-v2
+
+Proponents:  John Paul P. Castillo
+             Kyle Jocas Del Fonso
+             Matthew N. Espidol
+             Romer Gian J. Sosa
+
+Degree:      Bachelor of Science in Computer Science
+School:      STI College Novaliches
+Adviser:     Ms. Juville Agpaoa
+Date:        November 2026
+
+Repository:  https://github.com/Romersosa/QoLocate
+
+
+ABSTRACT
+--------
+Metro Manila residents choosing where to live lack an accessible, data-driven
+way to compare the quality of life of its cities. This study developed QoLocate,
+a cross-platform mobile application that computes a Quality of Life Index for
+the 17 cities and municipality of Metro Manila from official open government
+data across seven domains, ranks the cities by each user's profile, priorities,
+and estimated household budget, and explains the results in plain language using
+LLaMA 3.1 8B Instruct with retrieval-augmented generation and SHAP-based score
+attributions. Developed through Agile-Scrum, the system was evaluated in four
+ways. All 226 alpha test cases passed on the release build. Among 56 beta
+testers, the task success rate was 94.6%, and Perceived Usefulness (M = 3.58),
+Perceived Ease of Use (M = 3.57), Behavioral Intention (M = 3.60), and Overall
+Usability (M = 3.47) were all rated Strongly Agree. Six IT experts rated the
+system against ISO/IEC 25010:2023 and ISO/IEC 25059:2023 with a grand mean of
+3.63. An automated evaluation of 156 AI explanations, confirmed by an expert
+spot-check, found that 99.1% of quoted figures matched the system's data, with
+an F1-score of 0.794. QoLocate is thus accepted as a useful, usable tool whose
+AI explanations are well grounded in the underlying data.
+
+
+FILES IN THIS FOLDER
+--------------------
+CS_THESIS_Project.txt              this file
+CS_THESIS_Project_Manuscript.pdf   the full thesis manuscript (215 pages)
+Source_Code/                       the system's source code
+    mobile/    React Native (Expo) mobile app, TypeScript
+    backend/   FastAPI (Python 3.11) REST API: scoring, recommendations, AI
+    admin/     React + Vite admin panel and public landing page
+    scripts/   evaluation form builder and demo helper scripts
+
+
+TECHNOLOGY STACK
+----------------
+Mobile app:   React Native, Expo, TypeScript, Zustand
+Backend:      Python 3.11, FastAPI
+Database:     Supabase (PostgreSQL + pgvector)
+AI:           LLaMA 3.1 8B Instruct (Hugging Face Inference Providers)
+              all-MiniLM-L6-v2 sentence embeddings, SHAP score attributions
+Admin panel:  React, Vite, shadcn/ui
+Hosting:      Render (backend), Vercel (admin + landing page)
+
+
+LIVE SYSTEM
+-----------
+Landing page / APK download:  https://qolocate.vercel.app
+Backend API:                  https://qolocate.onrender.com/api/v1
+
+
+RUNNING IT LOCALLY
+------------------
+The backend and mobile app read their settings from a .env file. Copy
+.env.example to .env and fill in your own Supabase and Hugging Face keys (keys
+are not included here). The admin panel only needs VITE_API_URL (the backend
+URL) in admin/.env.
+
+Backend:
+    cd Source_Code/backend
+    python -m venv venv
+    venv\Scripts\activate
+    pip install -r requirements.txt
+    uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+Mobile app:
+    cd Source_Code/mobile
+    npm install
+    npx expo start
+
+Admin panel:
+    cd Source_Code/admin
+    npm install
+    npm run dev
