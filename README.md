@@ -9,7 +9,6 @@ CS Thesis, Bachelor of Science in Computer Science, STI College Novaliches (Dece
 - Romer Gian J. Sosa — Lead Programmer
 - John Paul Castillo — System Analyst
 - Matthew N. Espidol — Quality Assurance
-
 **Adviser:** 
 Ms. Juville Agpaoa
 
