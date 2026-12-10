@@ -8,7 +8,7 @@ CS Thesis, Bachelor of Science in Computer Science, STI College Novaliches (Dece
 - Kyle Jocas Del Fonso — Project Manager
 - Romer Gian J. Sosa — Lead Programmer
 - John Paul Castillo — System Analyst
-- Matthew Espidol — Quality Assurance
+- Matthew N. Espidol — Quality Assurance
 
 **Adviser:** 
 Ms. Juville Agpaoa
