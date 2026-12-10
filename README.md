@@ -9,7 +9,6 @@ CS Thesis, Bachelor of Science in Computer Science, STI College Novaliches (Nove
 - Romer Gian J. Sosa — Lead Programmer
 - John Paul Castillo — System Analyst
 - Matthew Espidol — Quality Assurance
-
 **Adviser:** Ms. Juville Agpaoa
 
 QoLocate computes a Quality of Life Index for the 17 cities and municipality of Metro Manila from open
