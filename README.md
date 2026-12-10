@@ -2,7 +2,7 @@
 
 **QoLocate: A Cross-Platform Mobile Application for Quality of Life Prediction using LLaMA 3.1 8B Instruct and all-MiniLM-L6-v2**
 
-CS Thesis, Bachelor of Science in Computer Science, STI College Novaliches (November 2026)
+CS Thesis, Bachelor of Science in Computer Science, STI College Novaliches (December 2026)
 
 **Proponents:**
 - Kyle Jocas Del Fonso — Project Manager
