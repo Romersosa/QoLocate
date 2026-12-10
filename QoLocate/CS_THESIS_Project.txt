@@ -12,7 +12,7 @@ Proponents:  John Paul P. Castillo
 Degree:      Bachelor of Science in Computer Science
 School:      STI College Novaliches
 Adviser:     Ms. Juville Agpaoa
-Date:        November 2026
+Date:        December 2026
 
 Repository:  https://github.com/Romersosa/QoLocate
 
